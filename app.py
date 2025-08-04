@@ -3,8 +3,11 @@ import pandas as pd
 import joblib
 
 # Charger le modèle et le scaler
-model = joblib.load("logistic_churn_model.pkl")
-scaler = joblib.load("scaler.pkl")
+
+with open("logistic_churn_model.pkl", "rb") as f:
+    model = joblib.load(f)
+    scaler = joblib.load("scaler.pkl")
+
 
 # Configuration de la page
 st.set_page_config(page_title="Prédiction de Churn Expresso", layout="centered")
